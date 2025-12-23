@@ -1,0 +1,61 @@
+sequenceDiagram
+    participant Client
+    participant APIGW as API Gateway
+    participant Ingestion as Ingestion Lambda
+    participant EventBus as EventBridge Bus
+    participant Archive as EventBridge Archive
+    participant SFN as Step Functions
+    participant Validation as Validation Lambda
+    participant Enrichment as Enrichment Lambda
+    participant Storage as Storage Lambda
+    participant DDB as DynamoDB
+    participant SNS as SNS Alerts
+    participant CW as CloudWatch
+
+    Client->>APIGW: POST /ingest (JWT)
+    APIGW->>APIGW: Validate JWT
+    APIGW->>Ingestion: Invoke with event
+
+    Ingestion->>CW: Log event received
+    Ingestion->>EventBus: PutEvents (market.event)
+    EventBus->>Archive: Store for replay
+    EventBus->>SFN: Trigger state machine
+    Ingestion->>APIGW: Return 200 OK
+    APIGW->>Client: Success response
+
+    rect rgb(240, 248, 255)
+        Note over SFN: Orchestration Flow
+        SFN->>Validation: Invoke (Step 1)
+        Validation->>DDB: Check for duplicates
+        DDB->>Validation: Query result
+        Validation->>CW: Log validation result
+        Validation->>SFN: Return validated event
+
+        par Parallel Processing
+            SFN->>Enrichment: Invoke (Branch 1)
+            and
+            SFN->>Storage: Invoke (Branch 2)
+        end
+
+        Enrichment->>DDB: Query reference data
+        DDB->>Enrichment: Return metadata
+        Enrichment->>CW: Log enrichment
+        Enrichment->>SFN: Return enriched event
+
+        Storage->>DDB: PutItem (conditional)
+        DDB->>Storage: Success
+        Storage->>CW: Log storage success
+        Storage->>SFN: Return success
+    end
+
+    SFN->>CW: Log execution complete
+
+    alt Failure Scenario
+        SFN--xStorage: Failure
+        Storage--xSNS: Send failure notification
+        SNS--xClient: Alert email/SMS
+        SFN->>Validation: Compensation logic
+        Validation->>DDB: Rollback changes
+    end
+
+    Note over Client,CW: Full distributed trace via X-Ray

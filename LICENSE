@@ -1,0 +1,71 @@
+# InfraTales Open Source License
+
+Version 1.0 (2024)
+
+Copyright (c) 2024 Rahul Ladumor (InfraTales)
+
+## Grant of License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+## Requirements
+
+### 1. Attribution Requirement
+
+All copies, substantial portions, forks, or derivative works of the Software MUST:
+
+a) Retain this complete license file
+b) Retain all copyright notices
+c) Include clear attribution stating:
+   "Originally created by Rahul Ladumor / InfraTales"
+   With links to:
+   - GitHub: https://github.com/InfraTales
+   - Website: https://infratales.com
+
+### 2. Modification Notice
+
+Any derivative works MUST clearly indicate:
+a) What changes were made
+b) When the changes were made
+c) That the work is derived from InfraTales original work
+d) That you are not the original author
+
+### 3. Trademark
+
+"InfraTales" and associated branding are trademarks of Rahul Ladumor. Use of these trademarks requires prior written permission, except for attribution purposes as required by this license.
+
+## Restrictions
+
+You may NOT:
+
+a) Remove or alter InfraTales branding or attribution
+b) Claim original authorship of InfraTales work
+c) Use InfraTales trademarks without permission
+d) Imply endorsement without permission
+
+## Commercial Use
+
+Commercial use is permitted provided that:
+a) All attribution requirements are met
+b) InfraTales branding is maintained
+c) This license is included
+
+## Enforcement
+
+Violations of this license will result in:
+a) Automatic termination of license
+b) DMCA takedown requests
+c) Legal action for trademark infringement
+d) Public disclosure of violation
+
+## Contact
+
+- Author: rahul.ladumor@infratales.com
+- Legal: legal@infratales.com
+- Security: security@infratales.com
+
+Report violations to: legal@infratales.com
+
+---
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,101 @@
+# NOTICE
+
+## Serverless Event Processing Pipeline
+
+Copyright (c) 2024 Rahul Ladumor (InfraTales)
+
+This project and all associated materials are protected by copyright law.
+
+## Ownership
+
+All source code, documentation, diagrams, and associated materials in this repository are:
+
+- Created by: Rahul Ladumor
+- Organization: InfraTales
+- Licensed under: InfraTales Open Source License v1.0
+
+## Intellectual Property
+
+### Copyright
+
+All content in this repository is copyrighted:
+```
+Copyright (c) 2024 Rahul Ladumor
+All rights reserved.
+```
+
+### Trademarks
+
+The following are trademarks of Rahul Ladumor:
+- InfraTales™
+- Associated logos and branding
+
+Unauthorized use of these trademarks is prohibited.
+
+## Attribution Requirements
+
+If you use, fork, or derive from this project, you MUST:
+
+1. **Retain Copyright Notices**
+   - Keep all copyright headers in source files
+   - Maintain this NOTICE file
+   - Preserve LICENSE file
+
+2. **Provide Attribution**
+   - In your README, include:
+     ```
+     Originally created by Rahul Ladumor / InfraTales
+     GitHub: https://github.com/InfraTales
+     Website: https://infratales.com
+     ```
+   - In documentation and derivative works
+
+3. **Link to Original**
+   - GitHub: https://github.com/InfraTales/serverless-event-pipeline
+   - Website: https://infratales.com
+
+## Verification
+
+To verify the authenticity of this project:
+
+1. **Official Source**: https://github.com/InfraTales
+2. **Author Verification**:
+   - GitHub: https://github.com/rahul-ladumor
+   - LinkedIn: https://linkedin.com/in/rahulladumor
+   - Website: https://infratales.com
+3. **Digital Signature**: INFRATALES-SIG-serverless-event-pipeline-2024
+4. **GPG Key**: Available at https://infratales.com/gpg
+
+## Third-Party Components
+
+This project uses the following open-source components:
+
+- AWS CDK (Apache 2.0 License)
+- TypeScript (Apache 2.0 License)
+- Jest (MIT License)
+- Node.js libraries (various licenses)
+
+See package.json for complete dependency list.
+
+## Contact
+
+For questions regarding this notice or intellectual property:
+
+- **General**: rahul.ladumor@infratales.com
+- **Legal**: legal@infratales.com
+- **Security**: security@infratales.com
+
+## Compliance
+
+Violations of copyright or trademark may result in:
+- DMCA takedown notices
+- Legal action
+- Public disclosure of violations
+
+We actively monitor for unauthorized use.
+
+## Updates
+
+This notice may be updated. Check the repository for the latest version.
+
+Last Updated: December 2024

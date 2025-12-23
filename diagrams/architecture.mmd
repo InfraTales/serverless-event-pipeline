@@ -1,0 +1,110 @@
+graph TB
+    subgraph "Client Layer"
+        Client[Client Application]
+    end
+
+    subgraph "Edge Layer"
+        WAF[AWS WAFv2<br/>Optional]
+        APIGW[API Gateway<br/>HTTP API<br/>JWT Auth]
+    end
+
+    subgraph "VPC - Private Subnets"
+        subgraph "Ingestion Layer"
+            IngestionLambda[Ingestion Lambda<br/>ARM64 - 256MB]
+        end
+
+        subgraph "Processing Layer"
+            ValidationLambda[Validation Lambda<br/>ARM64 - 256MB]
+            EnrichmentLambda[Enrichment Lambda<br/>ARM64 - 256MB]
+            StorageLambda[Storage Lambda<br/>ARM64 - 256MB]
+            CompensationLambda[Compensation Lambda<br/>ARM64 - 256MB]
+        end
+    end
+
+    subgraph "Orchestration"
+        EventBridge[EventBridge<br/>Custom Bus<br/>Content Filtering]
+        Archive[EventBridge Archive<br/>30-day Retention<br/>Replay Capability]
+        StepFunctions[Step Functions<br/>State Machine<br/>Parallel + Retry]
+    end
+
+    subgraph "Data Layer"
+        DynamoDB[DynamoDB Global Table<br/>On-Demand<br/>Single-Table Design<br/>GSI: GSI1, TimeSeriesIndex]
+        DynamoDBReplica[DynamoDB Replica<br/>us-west-2 or us-east-1]
+    end
+
+    subgraph "Monitoring & Alerts"
+        CloudWatch[CloudWatch<br/>Logs + Metrics<br/>Dashboard]
+        XRay[AWS X-Ray<br/>Distributed Tracing]
+        SNS[SNS Topic<br/>Email/SMS Alerts]
+        DLQ[SQS Dead Letter Queue<br/>14-day Retention]
+    end
+
+    subgraph "Audit & Storage"
+        S3[S3 Bucket<br/>Versioned<br/>Lifecycle to Glacier]
+    end
+
+    subgraph "Network"
+        NAT[NAT Gateway<br/>Secure Egress]
+        VPCEndpoints[VPC Endpoints<br/>DynamoDB, S3, SNS<br/>SQS, EventBridge, X-Ray]
+    end
+
+    Client -->|HTTPS| WAF
+    WAF -->|JWT Token| APIGW
+    APIGW -->|Invoke| IngestionLambda
+
+    IngestionLambda -->|PutEvents| EventBridge
+    EventBridge -->|Archive| Archive
+    EventBridge -->|Content Filter| StepFunctions
+
+    StepFunctions -->|Invoke| ValidationLambda
+    StepFunctions -->|Parallel| EnrichmentLambda
+    StepFunctions -->|Parallel| StorageLambda
+    StepFunctions -->|On Failure| CompensationLambda
+
+    ValidationLambda -->|Read| DynamoDB
+    EnrichmentLambda -->|Read| DynamoDB
+    StorageLambda -->|Write| DynamoDB
+
+    DynamoDB <-->|Replicate| DynamoDBReplica
+
+    IngestionLambda -->|Logs| CloudWatch
+    ValidationLambda -->|Logs| CloudWatch
+    EnrichmentLambda -->|Logs| CloudWatch
+    StorageLambda -->|Logs| CloudWatch
+    StepFunctions -->|Logs| CloudWatch
+
+    IngestionLambda -->|Trace| XRay
+    ValidationLambda -->|Trace| XRay
+    EnrichmentLambda -->|Trace| XRay
+    StorageLambda -->|Trace| XRay
+
+    IngestionLambda -->|On Failure| SNS
+    ValidationLambda -->|On Failure| SNS
+    EnrichmentLambda -->|On Failure| SNS
+    StorageLambda -->|On Failure| SNS
+
+    IngestionLambda -->|DLQ| DLQ
+    ValidationLambda -->|DLQ| DLQ
+    EnrichmentLambda -->|DLQ| DLQ
+    StorageLambda -->|DLQ| DLQ
+
+    CloudWatch -->|Alarm| SNS
+
+    StorageLambda -->|Audit Logs| S3
+
+    IngestionLambda -.->|External API Calls| NAT
+    ValidationLambda -.->|Via Endpoints| VPCEndpoints
+    EnrichmentLambda -.->|Via Endpoints| VPCEndpoints
+    StorageLambda -.->|Via Endpoints| VPCEndpoints
+
+    style Client fill:#e1f5ff
+    style APIGW fill:#ff9900
+    style EventBridge fill:#ff9900
+    style StepFunctions fill:#ff9900
+    style DynamoDB fill:#ff9900
+    style CloudWatch fill:#ff9900
+    style S3 fill:#569A31
+    style IngestionLambda fill:#ff9900
+    style ValidationLambda fill:#ff9900
+    style EnrichmentLambda fill:#ff9900
+    style StorageLambda fill:#ff9900
